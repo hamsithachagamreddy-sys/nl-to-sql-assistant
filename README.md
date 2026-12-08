@@ -4,7 +4,13 @@ An AI-powered application that converts natural-language business questions into
 
 The application enables users to retrieve business insights without manually writing SQL queries.
 
-## 🚀 Project Overview
+## Live Demo
+
+**Try the application:** https://nl-to-sql-assistant-ksqdar9dkapld7imjo9nai.streamlit.app/
+
+**GitHub Repository:** https://github.com/hamsithachagamreddy-sys/nl-to-sql-assistant
+
+## Project Overview
 
 The Enterprise Natural Language-to-SQL AI Assistant bridges the gap between business users and relational databases.
 
@@ -17,7 +23,7 @@ Users can ask questions in plain English, such as:
 
 The system dynamically retrieves database metadata, generates SQL queries using Gemini, validates the queries for security, and executes approved queries against PostgreSQL.
 
-## ✨ Key Features
+## Key Features
 
 - **Natural Language Processing:** Converts business questions into SQL using Google Gemini.
 - **Dynamic Schema Extraction:** Automatically retrieves database tables, columns, primary keys, and foreign-key relationships.
@@ -25,10 +31,10 @@ The system dynamically retrieves database metadata, generates SQL queries using 
 - **SQL Security Validation:** Uses SQLGlot to validate query syntax and block unsafe SQL operations.
 - **Read-Only Database Access:** Uses a dedicated PostgreSQL read-only role and read-only transactions.
 - **Live Query Execution:** Executes validated SQL queries against Neon PostgreSQL.
-- **Interactive Dashboard:** Displays generated SQL and query results through Streamlit.
+- **Interactive Web Application:** Displays generated SQL and query results through Streamlit.
 - **Error Handling:** Handles invalid input, SQL validation failures, and database execution errors.
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
        User
@@ -37,13 +43,13 @@ The system dynamically retrieves database metadata, generates SQL queries using 
   Business Question
         |
         v
-   Streamlit UI
+    Streamlit UI
         |
         v
    Gemini API
         |
         v
-  SQL Generation
+   SQL Generation
         |
         v
  Dynamic Schema Reader
@@ -53,19 +59,19 @@ The system dynamically retrieves database metadata, generates SQL queries using 
      (SQLGlot)
         |
         v
-  Read-Only Query Executor
+ Read-Only Query Executor
         |
         v
  Neon PostgreSQL Database
         |
         v
-   Query Results
+    Query Results
         |
         v
-   Streamlit UI
+    Streamlit UI
 ```
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -80,32 +86,32 @@ The system dynamically retrieves database metadata, generates SQL queries using 
 | Test Data Generation | Faker |
 | Version Control | Git, GitHub |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 nl-to-sql-assistant/
-│
-├── database/
-│   ├── schema.sql
-│   ├── db_setup.py
-│   └── generate_data.py
-│
-├── src/
-│   ├── app.py
-│   ├── main.py
-│   ├── gemini_client.py
-│   ├── schema_reader.py
-│   ├── sql_generator.py
-│   ├── sql_validator.py
-│   └── query_executor.py
-│
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
+|
+|-- database/
+|   |-- schema.sql
+|   |-- db_setup.py
+|   |-- generate_data.py
+|
+|-- src/
+|   |-- app.py
+|   |-- main.py
+|   |-- gemini_client.py
+|   |-- schema_reader.py
+|   |-- sql_generator.py
+|   |-- sql_validator.py
+|   |-- query_executor.py
+|
+|-- .env.example
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
 ```
 
-## 🗄️ Database Design
+## Database Design
 
 The application uses a PostgreSQL database containing four relational tables.
 
@@ -124,7 +130,7 @@ The application uses a PostgreSQL database containing four relational tables.
 
 ### Dataset
 
-The database contains 1,208 generated records:
+The database contains 1,208 generated records.
 
 | Table | Records |
 |---|---:|
@@ -134,12 +140,12 @@ The database contains 1,208 generated records:
 | Sales Orders | 1,000 |
 | **Total** | **1,208** |
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/nl-to-sql-assistant.git
+git clone https://github.com/hamsithachagamreddy-sys/nl-to-sql-assistant.git
 ```
 
 ```bash
@@ -184,51 +190,39 @@ Replace the placeholders with your own credentials.
 
 ### 5. Set Up the Database
 
-Configure your Neon PostgreSQL database and execute:
+Execute the database setup script:
 
-```powershell
+```bash
 python database/db_setup.py
 ```
 
-This creates the required database tables.
+Generate sample data:
 
-### 6. Generate Sample Data
-
-```powershell
+```bash
 python database/generate_data.py
 ```
 
-This populates the database with sample departments, employees, products, and sales orders.
+### 6. Run the Application
 
-### 7. Run the Application
-
-Start the Streamlit application:
-
-```powershell
-python -m streamlit run src/app.py
+```bash
+streamlit run src/app.py
 ```
 
-Open the local application in your browser at:
+The application will open in your browser.
 
-```text
-http://localhost:8501
-```
+## Security Implementation
 
-## 🔐 Security Implementation
+The project implements multiple layers of SQL security:
 
-Security is an important part of this project.
+- SQLGlot parses and validates generated SQL queries.
+- Only SELECT-based queries are permitted.
+- Multiple SQL statements are rejected.
+- Destructive operations such as INSERT, UPDATE, DELETE, DROP, and ALTER are blocked.
+- Restricted SQL functions are rejected.
+- A dedicated PostgreSQL read-only database role is used.
+- Database transactions are explicitly configured as read-only.
 
-The application implements multiple layers of protection:
-
-1. **SQLGlot Validation:** Parses generated SQL and rejects unsupported or unsafe statements.
-2. **SELECT-Only Execution:** Allows only SELECT queries and supported read-only set operations.
-3. **Restricted SQL Operations:** Blocks operations such as INSERT, UPDATE, DELETE, DROP, ALTER, and TRUNCATE.
-4. **Restricted Functions:** Blocks selected potentially dangerous PostgreSQL functions.
-5. **Read-Only Database Role:** Uses a dedicated Neon PostgreSQL role with SELECT permissions.
-6. **Read-Only Transactions:** Executes queries within PostgreSQL read-only transactions.
-7. **Environment Variables:** Stores API keys and database credentials outside the source code.
-
-## 🧪 Testing
+## Testing and Validation
 
 The application was tested with different business questions involving:
 
@@ -244,7 +238,7 @@ The application was tested with different business questions involving:
 
 Ten functional test scenarios were completed successfully.
 
-## 🎯 Learning Outcomes
+## Learning Outcomes
 
 This project demonstrates practical experience in:
 
@@ -256,8 +250,10 @@ This project demonstrates practical experience in:
 - Secure database connectivity.
 - Python application development.
 - Interactive application development using Streamlit.
+- Git and GitHub version control.
+- Cloud application deployment.
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 Potential improvements include:
 
@@ -268,14 +264,14 @@ Potential improvements include:
 - Query optimization and performance monitoring.
 - User authentication and access control.
 
-## 👩‍💻 Author
+## Author
 
 **Hamsitha Chagamreddy**
 
 Final-Year B.Tech Student | Aspiring AI & Data Professional
 
-GitHub: https://github.com/hamsithachagamreddy-sys
+**GitHub:** https://github.com/hamsithachagamreddy-sys
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star.
+If you find this project useful, consider giving the repository a star!
