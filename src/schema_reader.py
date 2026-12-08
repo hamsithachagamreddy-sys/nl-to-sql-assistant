@@ -1,4 +1,5 @@
 import os
+import streamlit as st
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, inspect
@@ -8,7 +9,10 @@ load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL_READONLY")
 
 if not DATABASE_URL:
-    raise ValueError("DATABASE_URL_READONLY is missing from .env")
+    DATABASE_URL = st.secrets.get("DATABASE_URL_READONLY")
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL_READONLY is missing")
 
 database_url = DATABASE_URL.replace(
     "postgresql://",
