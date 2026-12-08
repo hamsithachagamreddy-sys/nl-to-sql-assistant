@@ -8,6 +8,10 @@ The application enables users to retrieve business insights without manually wri
 
 **Try the application:** https://nl-to-sql-assistant-ksqdar9dkapld7imjo9nai.streamlit.app/
 
+### Application Preview
+
+![NL-to-SQL Assistant Demo](screenshots/nl-to-sql-demo.png)
+
 **GitHub Repository:** https://github.com/hamsithachagamreddy-sys/nl-to-sql-assistant
 
 ## Project Overview
